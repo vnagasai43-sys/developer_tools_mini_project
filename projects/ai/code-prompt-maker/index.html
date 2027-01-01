@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Code Explanation Prompt Maker</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <main class="panel">
+    <p class="tag">AI-ASSISTED LEARNING PROJECT</p><h1>Code Explanation Prompt Maker</h1>
+    <p>Paste a short code snippet and create a prompt asking an AI assistant to explain it clearly.</p>
+    <label for="code">Your code</label><textarea id="code" rows="6" placeholder="Paste your Python code here..."></textarea>
+    <label for="language">Programming language</label><select id="language"><option>Python</option><option>HTML</option><option>CSS</option></select>
+    <button onclick="createPrompt()">Create prompt</button>
+    <label for="output">Prompt to copy</label><textarea id="output" rows="7" readonly placeholder="Your prompt will appear here."></textarea>
+    <p class="note">This tool only prepares a prompt. It does not call an AI API or produce an AI-generated explanation.</p>
+  </main>
+  <script>
+    function createPrompt() {
+      const code = document.getElementById("code").value.trim();
+      const language = document.getElementById("language").value;
+      if (!code) {
+        document.getElementById("output").value = "Please paste some code first.";
+        return;
+      }
+      document.getElementById("output").value =
+        "Explain this " + language + " code for a beginner. Describe each important line, explain the output, and give one simple example.\n\n" + code;
+    }
+  </script>
+</body></html>
